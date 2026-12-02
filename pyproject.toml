@@ -14,7 +14,7 @@ authors = [{name = "Elis K.", email = "github@elis.cc"}]
 keywords = ["curl", "requests", "adapter", "tls fingerprint", "pycurl", "curl_cffi", "curl impersonate"]
 dependencies = [
     "requests",
-    "curl_cffi >= 0.14.0, < 0.17.0",
+    "curl_cffi >= 0.14.0, < 0.18.0",
     "pycurl >= 7.45.5",
     "brotli",
 ]

@@ -206,12 +206,14 @@ class GeventCurlCffi:
 			self._timer = None
 
 	def _set_options(self):
-		lib.curl_multi_setopt(self._curl_multi, CurlMOpt.TIMERFUNCTION, lib.timer_function)
-		lib.curl_multi_setopt(self._curl_multi, CurlMOpt.SOCKETFUNCTION, lib.socket_function)
+		# Newer curl_cffi wheels expose the multi setopt wrapper with a leading underscore.
+		multi_setopt = getattr(lib, "curl_multi_setopt", None) or lib._curl_multi_setopt
+		multi_setopt(self._curl_multi, CurlMOpt.TIMERFUNCTION, lib.timer_function)
+		multi_setopt(self._curl_multi, CurlMOpt.SOCKETFUNCTION, lib.socket_function)
 
 		self._self_handle = ffi.new_handle(self)
-		lib.curl_multi_setopt(self._curl_multi, CurlMOpt.SOCKETDATA, self._self_handle)
-		lib.curl_multi_setopt(self._curl_multi, CurlMOpt.TIMERDATA, self._self_handle)
+		multi_setopt(self._curl_multi, CurlMOpt.SOCKETDATA, self._self_handle)
+		multi_setopt(self._curl_multi, CurlMOpt.TIMERDATA, self._self_handle)
 
 	def _socket_action(self, sockfd: int, ev_bitmask: int) -> int:
 		"""Call libcurl socket_action function"""
